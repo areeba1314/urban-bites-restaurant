@@ -31,6 +31,7 @@ export const menuCategories = ["Burgers", "Pizza", "Pasta", "Drinks"] as const;
 export type MenuCategory = (typeof menuCategories)[number];
 
 export type MenuItem = {
+  id: string; // stable id used by the cart and saved with orders — don't change once live
   name: string;
   description: string;
   price: number; // in Pakistani Rupees
@@ -41,6 +42,7 @@ export type MenuItem = {
 
 export const menuItems: MenuItem[] = [
   {
+    id: "smoky-truffle-burger",
     name: "Smoky Truffle Burger",
     description: "Angus beef patty, Swiss cheese, caramelised onions and shaved black truffle on brioche.",
     price: 1890,
@@ -49,6 +51,7 @@ export const menuItems: MenuItem[] = [
     tag: "Chef's pick",
   },
   {
+    id: "urban-double-cheese",
     name: "Urban Double Cheese",
     description: "Two smashed patties, cheddar, pickles, tomato and house sauce. Served with fries.",
     price: 1450,
@@ -56,6 +59,7 @@ export const menuItems: MenuItem[] = [
     image: burgerClassic,
   },
   {
+    id: "margherita-napoletana",
     name: "Margherita Napoletana",
     description: "San Marzano tomato, fresh mozzarella and basil on a wood-fired, charred crust.",
     price: 1650,
@@ -63,6 +67,7 @@ export const menuItems: MenuItem[] = [
     image: pizzaMargherita,
   },
   {
+    id: "hot-honey-pepperoni",
     name: "Hot Honey Pepperoni",
     description: "Crispy beef pepperoni, mozzarella, chilli flakes and a drizzle of hot honey.",
     price: 1950,
@@ -71,6 +76,7 @@ export const menuItems: MenuItem[] = [
     tag: "Best seller",
   },
   {
+    id: "chicken-alfredo",
     name: "Chicken Alfredo",
     description: "Fettuccine in a silky parmesan cream sauce with grilled chicken and black pepper.",
     price: 1550,
@@ -78,6 +84,7 @@ export const menuItems: MenuItem[] = [
     image: pastaAlfredo,
   },
   {
+    id: "penne-arrabbiata",
     name: "Penne Arrabbiata",
     description: "Penne tossed in a spicy garlic-tomato sauce, finished with basil and parmesan.",
     price: 1350,
@@ -85,6 +92,7 @@ export const menuItems: MenuItem[] = [
     image: pastaArrabbiata,
   },
   {
+    id: "mango-passion-cooler",
     name: "Mango Passion Cooler",
     description: "Fresh mango, passion fruit, mint and a squeeze of orange over crushed ice.",
     price: 650,
@@ -92,6 +100,7 @@ export const menuItems: MenuItem[] = [
     image: drinkMango,
   },
   {
+    id: "iced-caramel-latte",
     name: "Iced Caramel Latte",
     description: "Double espresso, chilled milk and house caramel, topped with whipped cream.",
     price: 750,
@@ -99,6 +108,12 @@ export const menuItems: MenuItem[] = [
     image: drinkLatte,
   },
 ];
+
+/** Flat delivery charge added to every order, in Rs. Change it here. */
+export const deliveryFee = 200;
+
+/** Where order and contact-form notifications are emailed. */
+export const notificationEmail = "areebaasif471@gmail.com";
 
 export function formatPrice(price: number) {
   return `Rs. ${price.toLocaleString("en-PK")}`;
