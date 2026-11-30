@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -8,22 +9,22 @@ import { cn } from "@/lib/utils";
 
 export function Logo() {
   return (
-    <a href="#home" className="font-display text-2xl font-semibold tracking-tight text-foreground">
+    <Link to="/" className="font-display text-2xl font-semibold tracking-tight text-foreground" aria-label={`${restaurant.name} — Home`}>
       Urban<span className="text-primary">Bites</span>
-      <span className="sr-only">{restaurant.name}</span>
-    </a>
+    </Link>
   );
 }
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   return (
     <header
@@ -32,32 +33,35 @@ export function Navbar() {
         scrolled ? "border-b border-border bg-background/85 backdrop-blur-md" : "bg-transparent",
       )}
     >
-      <nav className="container-page flex h-18 items-center justify-between py-4">
+      <nav aria-label="Main" className="container-page flex h-18 items-center justify-between py-4">
         <Logo />
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="group relative text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                activeOptions={{ exact: true }}
+                activeProps={{ className: "text-primary", "aria-current": "page" }}
+                inactiveProps={{ className: "text-foreground/80 hover:text-foreground" }}
+                className="group relative text-sm font-medium transition-colors"
               >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-              </a>
+                <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full group-data-[status=active]:w-full" />
+              </Link>
             </li>
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button asChild variant="hero" size="sm" className="rounded-full px-5">
-            <a href="#reservations">Book a Table</a>
+            <Link to="/reservations">Book a Table</Link>
           </Button>
         </div>
 
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+            <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
               <Menu />
             </Button>
           </SheetTrigger>
@@ -67,21 +71,23 @@ export function Navbar() {
             </SheetTitle>
             <ul className="mt-8 flex flex-col gap-1">
               {navLinks.map((link) => (
-                <li key={link.href}>
+                <li key={link.to}>
                   <SheetClose asChild>
-                    <a
-                      href={link.href}
+                    <Link
+                      to={link.to}
+                      activeOptions={{ exact: true }}
+                      activeProps={{ className: "bg-accent text-primary", "aria-current": "page" }}
                       className="block rounded-md px-3 py-3 text-lg font-medium transition-colors hover:bg-accent hover:text-primary"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </SheetClose>
                 </li>
               ))}
             </ul>
             <SheetClose asChild>
               <Button asChild variant="hero" size="lg" className="mt-6 w-full rounded-full">
-                <a href="#reservations">Book a Table</a>
+                <Link to="/reservations">Book a Table</Link>
               </Button>
             </SheetClose>
           </SheetContent>

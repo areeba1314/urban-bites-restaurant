@@ -32,5 +32,5 @@ use the editor.
 ## Project rules
 
 - Editable restaurant content (menu items, prices, contact details, hours, social links) lives in `src/data/restaurant.ts`; components only render it — keeps edits in one place for non-developers working in VS Code.
-- The site is a single scrolling page (`src/routes/index.tsx`) composed of section components in `src/components/site/`, linked with in-page anchors — the owner asked for no extra pages.
-- Reservation validation rules live in `src/lib/reservation.ts` (zod) and are covered by `src/test/reservation.test.ts`; the form has no backend yet and only confirms on screen.
+- The site has one route file per page under `src/routes/`; the shared Navbar/Footer live in `src/routes/__root.tsx` and pages compose section components from `src/components/site/` — the owner requires a real multi-page site with working links.
+- Reservation validation rules live in `src/lib/reservation.ts` (zod) and are covered by `src/test/reservation.test.ts`; the form has no backend yet and only confirms on screen. Contact form rules live in `src/lib/contact.ts`, tested the same way.

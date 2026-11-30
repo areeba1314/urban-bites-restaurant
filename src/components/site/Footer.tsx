@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Music2 } from "lucide-react";
 
 import { Logo } from "@/components/site/Navbar";
@@ -14,15 +15,17 @@ export function Footer() {
           <p className="mt-4 text-sm text-muted-foreground">{restaurant.tagline}</p>
         </div>
 
-        <ul className="flex flex-wrap gap-x-8 gap-y-3">
+        <nav aria-label="Footer">
+        <ul className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
           {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="text-sm text-foreground/75 transition-colors hover:text-primary">
+            <li key={link.to}>
+              <Link to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }} className="text-sm text-foreground/75 transition-colors hover:text-primary">
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
+        </nav>
 
         <div className="flex gap-3">
           {socialLinks.map((social) => {

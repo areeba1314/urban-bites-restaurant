@@ -13,6 +13,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { Footer } from "@/components/site/Footer";
+import { Navbar } from "@/components/site/Navbar";
 
 function NotFoundComponent() {
   return (
@@ -82,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Urban Bites Restaurant" },
+      { title: "Urban Bites Karachi" },
       { name: "description", content: "Urban Bites — modern restaurant serving burgers, pizza, pasta and drinks." },
       { property: "og:title", content: "Urban Bites Restaurant" },
       { property: "og:description", content: "Modern restaurant serving burgers, pizza, pasta and drinks." },
@@ -143,13 +145,17 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <button
         onClick={() => setIsLight((current) => !current)}
-        className="fixed right-5 top-5 z-[9999] rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg"
+        className="fixed bottom-5 right-5 z-[60] cursor-pointer rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg"
         aria-label="Toggle color theme"
       >
         {isLight ? "🌙 Dark Mode" : "☀️ Light Mode"}
       </button>
 
-      <Outlet />
+      <Navbar />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
       <Toaster position="top-center" richColors />
     </QueryClientProvider>
   );

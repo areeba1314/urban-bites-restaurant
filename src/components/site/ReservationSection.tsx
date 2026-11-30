@@ -30,7 +30,7 @@ function formatTime(value: string) {
 export function ReservationSection() {
   const {
     register,
-    handleSubmit,
+    handleSubmit: submit,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<ReservationInput, unknown, Reservation>({
@@ -40,14 +40,14 @@ export function ReservationSection() {
 
   // No backend yet: this only confirms on screen. Connect a booking service here later.
   const onSubmit = (data: Reservation) => {
-    toast.success(`Thanks, ${data.name.split(" ")[0]}! Your table request is received.`, {
-      description: `${data.guests} guest${data.guests > 1 ? "s" : ""} on ${data.date} at ${formatTime(data.time)}. (Demo — no booking was sent.)`,
+    toast.success(`Thanks, ${data.name.split(" ")[0]}! Your demo request looks good.`, {
+      description: `${data.guests} guest${data.guests > 1 ? "s" : ""} on ${data.date} at ${formatTime(data.time)}. This is a demo form — no booking was sent to the restaurant.`,
     });
     reset();
   };
 
   return (
-    <section id="reservations" className="relative overflow-hidden border-y border-border bg-card py-24 sm:py-32">
+    <section className="relative overflow-hidden border-y border-border bg-card py-24 sm:py-32">
       <div className="pointer-events-none absolute -right-40 -top-40 size-[28rem] rounded-full bg-primary/15 blur-3xl" />
       <div className="container-page relative grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
         <div>
@@ -67,7 +67,7 @@ export function ReservationSection() {
         </div>
 
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={submit(onSubmit, () => toast.error("Please fix the highlighted fields."))}
           noValidate
           className="grid gap-5 rounded-3xl border border-border bg-background p-6 shadow-card sm:grid-cols-2 sm:p-8"
         >
@@ -112,7 +112,7 @@ export function ReservationSection() {
             Book a Table
           </Button>
           <p className="text-center text-xs text-muted-foreground sm:col-span-2">
-            Demo form — reservations are not sent anywhere yet.
+            Demonstration form — reservations are not sent to the restaurant.
           </p>
         </form>
       </div>
@@ -120,7 +120,7 @@ export function ReservationSection() {
   );
 }
 
-function Field({
+export function Field({
   label,
   htmlFor,
   error,

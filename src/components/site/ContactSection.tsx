@@ -11,7 +11,7 @@ const contactCards = [
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-24 sm:py-32">
+    <section className="py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
           eyebrow="Visit Us"

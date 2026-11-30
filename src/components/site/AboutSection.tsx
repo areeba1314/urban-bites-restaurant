@@ -5,19 +5,19 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 
 const highlights = [
   { icon: Flame, title: "Wood-fired kitchen", text: "Our oven runs at 450°C for that perfect char." },
-  { icon: Leaf, title: "Fresh, local produce", text: "Vegetables and herbs sourced daily from Punjab farms." },
+  { icon: Leaf, title: "Fresh, local produce", text: "Vegetables and herbs chosen fresh every day." },
   { icon: ChefHat, title: "Crafted by chefs", text: "Every sauce, dough and patty is made in-house." },
 ];
 
 const stats = [
-  { value: "2018", label: "Serving since" },
-  { value: "40+", label: "Dishes on rotation" },
-  { value: "4.8★", label: "Guest rating" },
+  { value: "4", label: "Menu categories" },
+  { value: "100%", label: "Sauces made in-house" },
+  { value: "Late", label: "Weekend hours" },
 ];
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-24 sm:py-32">
+    <section className="py-24 sm:py-32">
       <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div className="relative">
           <div className="overflow-hidden rounded-3xl">
@@ -31,8 +31,8 @@ export function AboutSection() {
             />
           </div>
           <div className="absolute -bottom-6 right-4 rounded-2xl bg-gradient-primary px-6 py-5 text-primary-foreground shadow-glow sm:-right-6">
-            <p className="font-display text-4xl font-semibold">8 yrs</p>
-            <p className="text-sm font-semibold">of good food & good company</p>
+            <p className="font-display text-3xl font-semibold">Open kitchen</p>
+            <p className="text-sm font-semibold">good food & good company</p>
           </div>
         </div>
 
@@ -44,11 +44,11 @@ export function AboutSection() {
           />
           <div className="mt-6 space-y-4 text-foreground/75">
             <p>
-              Urban Bites started in 2018 as a small burger counter with one goal: honest food,
+              Urban Bites is a demo restaurant concept built around one goal: honest food,
               cooked with care, served in a place you never want to leave.
             </p>
             <p>
-              Today our open kitchen turns out wood-fired pizzas, fresh pasta and our famous
+              Our open kitchen turns out wood-fired pizzas, fresh pasta and our famous
               smash burgers to families, friends and late-night food lovers. Low lights, warm
               service and a playlist that keeps the evening going — that's the Urban Bites way.
             </p>

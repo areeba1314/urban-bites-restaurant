@@ -1,4 +1,5 @@
-import { ArrowRight, Star } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 import heroFood from "@/assets/hero-food.jpg";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { restaurant } from "@/data/restaurant";
 
 export function Hero() {
   return (
-    <section id="home" className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
       <img
         src={heroFood}
         alt="Gourmet burger, wood-fired pizza and creamy pasta on a dark table"
@@ -29,23 +30,17 @@ export function Hero() {
 
           <div className="mt-10 flex animate-fade-up flex-wrap gap-4 [animation-delay:360ms]">
             <Button asChild variant="hero" size="xl">
-              <a href="#menu">
+              <Link to="/menu">
                 Explore Menu <ArrowRight />
-              </a>
+              </Link>
             </Button>
             <Button asChild variant="heroOutline" size="xl">
-              <a href="#reservations">Book a Table</a>
+              <Link to="/reservations">Book a Table</Link>
             </Button>
           </div>
-
-          <div className="mt-14 flex animate-fade-up items-center gap-3 text-sm text-foreground/70 [animation-delay:480ms]">
-            <div className="flex text-primary">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-4 fill-current" />
-              ))}
-            </div>
-            <span>4.8 from 1,200+ happy diners</span>
-          </div>
+          <Link to="/gallery" className="mt-8 inline-flex animate-fade-up items-center gap-2 text-sm font-semibold text-foreground/80 underline-offset-4 [animation-delay:480ms] hover:text-primary hover:underline">
+            View our food gallery <ArrowRight className="size-4" />
+          </Link>
         </div>
       </div>
     </section>

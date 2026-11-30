@@ -10,6 +10,8 @@ import pastaAlfredo from "@/assets/pasta-alfredo.jpg";
 import pastaArrabbiata from "@/assets/pasta-arrabbiata.jpg";
 import drinkMango from "@/assets/drink-mango.jpg";
 import drinkLatte from "@/assets/drink-latte.jpg";
+import interior from "@/assets/about-interior.jpg";
+import heroFood from "@/assets/hero-food.jpg";
 
 export const restaurant = {
   name: "Urban Bites Karachi",
@@ -17,11 +19,12 @@ export const restaurant = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Menu", href: "#menu" },
-  { label: "About", href: "#about" },
-  { label: "Reservations", href: "#reservations" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Menu", to: "/menu" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "Reservations", to: "/reservations" },
+  { label: "Contact Us", to: "/contact" },
 ] as const;
 
 export const menuCategories = ["Burgers", "Pizza", "Pasta", "Drinks"] as const;
@@ -125,3 +128,17 @@ export const socialLinks = [
   { label: "Facebook", href: "https://facebook.com" },
   { label: "TikTok", href: "https://tiktok.com" },
 ] as const;
+
+/** Photos shown on the Gallery page. */
+export const galleryImages = [
+  { src: burgerTruffle, alt: "Smoky truffle burger with Swiss cheese and caramelised onions on a brioche bun", caption: "Smoky Truffle Burger", group: "Burgers" },
+  { src: burgerClassic, alt: "Double cheeseburger with cheddar, pickles and tomato beside golden fries", caption: "Urban Double Cheese", group: "Burgers" },
+  { src: pizzaMargherita, alt: "Wood-fired Margherita pizza with fresh mozzarella and basil", caption: "Margherita Napoletana", group: "Pizza" },
+  { src: pizzaPepperoni, alt: "Pepperoni pizza drizzled with hot honey and chilli flakes", caption: "Hot Honey Pepperoni", group: "Pizza" },
+  { src: pastaAlfredo, alt: "Fettuccine Alfredo in parmesan cream sauce topped with grilled chicken", caption: "Chicken Alfredo", group: "Pasta" },
+  { src: pastaArrabbiata, alt: "Penne arrabbiata in spicy tomato sauce with basil and parmesan", caption: "Penne Arrabbiata", group: "Pasta" },
+  { src: drinkMango, alt: "Mango passion cooler with mint over crushed ice", caption: "Mango Passion Cooler", group: "Drinks" },
+  { src: drinkLatte, alt: "Iced caramel latte topped with whipped cream", caption: "Iced Caramel Latte", group: "Drinks" },
+  { src: interior, alt: "Warm, modern dining room with low lighting and an open kitchen", caption: "Our dining room", group: "Interior" },
+  { src: heroFood, alt: "A shared table of burger, pizza and pasta under warm evening light", caption: "Dinner for the table", group: "Atmosphere" },
+];
