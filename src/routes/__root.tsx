@@ -129,6 +129,39 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [isLight, setIsLight] = useState(false);
 
+
+  // Basic deterrence against casual inspection
+  useEffect(() => {
+    const handleContextMenu = (event: MouseEvent) => {
+      event.preventDefault();
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const key = event.key.toLowerCase();
+
+      const blocked =
+        event.key === "F12" ||
+        ((event.ctrlKey || event.metaKey) &&
+          event.shiftKey &&
+          ["i", "j", "c"].includes(key)) ||
+        ((event.ctrlKey || event.metaKey) && key === "u");
+
+      if (blocked) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+
+    document.addEventListener("contextmenu", handleContextMenu);
+    window.addEventListener("keydown", handleKeyDown, true);
+
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      window.removeEventListener("keydown", handleKeyDown, true);
+    };
+  }, []);
+
+
   useEffect(() => {
     const savedTheme = localStorage.getItem("urban-bites-theme");
     if (savedTheme === "light") {
