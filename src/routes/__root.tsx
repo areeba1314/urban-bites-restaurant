@@ -160,3 +160,32 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+
+useEffect(() => {
+  const disableContextMenu = (event: MouseEvent) => {
+    event.preventDefault();
+  };
+
+  const disableShortcuts = (event: KeyboardEvent) => {
+    const key = event.key.toLowerCase();
+
+    if (
+      event.key === "F12" ||
+      ((event.ctrlKey || event.metaKey) &&
+        event.shiftKey &&
+        ["i", "j", "c"].includes(key)) ||
+      ((event.ctrlKey || event.metaKey) && key === "u")
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
+
+  document.addEventListener("contextmenu", disableContextMenu);
+  window.addEventListener("keydown", disableShortcuts, true);
+
+  return () => {
+    document.removeEventListener("contextmenu", disableContextMenu);
+    window.removeEventListener("keydown", disableShortcuts, true);
+  };
+}, []);
