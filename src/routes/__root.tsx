@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
+import { CartProvider } from "@/hooks/use-cart";
 
 function NotFoundComponent() {
   return (
@@ -176,6 +177,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <CartProvider>
       <button
         onClick={() => setIsLight((current) => !current)}
         className="fixed bottom-5 right-5 z-[60] cursor-pointer rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg"
@@ -190,6 +192,7 @@ function RootComponent() {
       </main>
       <Footer />
       <Toaster position="top-center" richColors />
+      </CartProvider>
     </QueryClientProvider>
   );
 }

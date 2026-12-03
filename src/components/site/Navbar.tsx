@@ -5,6 +5,7 @@ import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { navLinks, restaurant } from "@/data/restaurant";
+import { CartDrawer } from "@/components/site/CartDrawer";
 import { cn } from "@/lib/utils";
 
 export function Logo() {
@@ -53,6 +54,8 @@ export function Navbar() {
           ))}
         </ul>
 
+        <div className="flex items-center gap-2">
+        <CartDrawer />
         <div className="hidden lg:block">
           <Button asChild variant="hero" size="sm" className="rounded-full px-5">
             <Link to="/reservations">Book a Table</Link>
@@ -92,6 +95,7 @@ export function Navbar() {
             </SheetClose>
           </SheetContent>
         </Sheet>
+        </div>
       </nav>
     </header>
   );

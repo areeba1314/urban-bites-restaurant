@@ -1,6 +1,12 @@
+import { ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
 import { formatPrice, type MenuItem } from "@/data/restaurant";
+import { useCart } from "@/hooks/use-cart";
 
 export function MenuCard({ item }: { item: MenuItem }) {
+  const { add, setOpen } = useCart();
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-cream-border bg-cream-card shadow-card transition-all duration-500 hover:-translate-y-1.5">
       <div className="relative aspect-square overflow-hidden">
@@ -13,7 +19,22 @@ export function MenuCard({ item }: { item: MenuItem }) {
         <p className="text-xs font-bold uppercase tracking-widest text-primary">{item.category}</p>
         <h3 className="mt-2 text-xl font-semibold leading-snug">{item.name}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-cream-muted">{item.description}</p>
-        <p className="mt-4 font-display text-xl font-semibold">{formatPrice(item.price)}</p>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <p className="font-display text-xl font-semibold">{formatPrice(item.price)}</p>
+          <Button
+            type="button"
+            variant="hero"
+            size="sm"
+            className="rounded-full"
+            aria-label={`Add ${item.name} to cart`}
+            onClick={() => {
+              add(item.id);
+              toast.success(`${item.name} added to cart`, { action: { label: "View cart", onClick: () => setOpen(true) } });
+            }}
+          >
+            <ShoppingBag /> Add to Cart
+          </Button>
+        </div>
       </div>
     </article>
   );
