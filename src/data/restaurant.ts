@@ -139,9 +139,9 @@ export const reservationTimes = [
 ];
 
 export const socialLinks = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "Facebook", href: "https://facebook.com" },
-  { label: "TikTok", href: "https://tiktok.com" },
+  { label: "Instagram", href: "https://www.instagram.com/urban_bites_khi" },
+  { label: "Facebook", href: "https://www.facebook.com/UrbanBitesKHI" },
+  { label: "TikTok", href: "https://www.tiktok.com/@urban_bites_khi" },
 ] as const;
 
 /** Photos shown on the Gallery page. */
